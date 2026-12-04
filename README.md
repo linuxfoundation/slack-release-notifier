@@ -1,9 +1,8 @@
 # Slack Release Notifier
 
-[![License](https://img.shields.io/github/license/jmertic/slack-release-notifier)](LICENSE)
-[![CI](https://github.com/jmertic/slack-release-notifier/workflows/CI/badge.svg)](https://github.com/jmertic/slack-release-notifier/actions?query=workflow%3ACI+branch%3Amain)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jmertic_slack-release-notifier&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jmertic_slack-release-notifier)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jmertic_slack-release-notifier&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jmertic_slack-release-notifier)
+[![License](https://img.shields.io/github/license/linuxfoundation/slack-release-notifier)](LICENSE)
+[![CI](https://github.com/linuxfoundation/slack-release-notifier/actions/workflows/test.yml/badge.svg)](https://github.com/linuxfoundation/slack-release-notifier/actions/workflows/test.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/linuxfoundation/slack-release-notifier/badge)](https://scorecard.dev/viewer/?uri=github.com/linuxfoundation/slack-release-notifier)
 
 Provides rich notifications to a specific Slack channel for releases
 
