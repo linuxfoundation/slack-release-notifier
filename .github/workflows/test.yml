@@ -1,24 +1,39 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
   pull_request:
+    branches:
+      - main
     types: [opened, synchronize, reopened]
 
-permissions: read-all
+permissions: {}
 
 jobs:
   test-and-analyze:
-    name: Build, Test & SonarScan
+    name: Build, Test & CodeQL
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
 
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@<CODEQL_ACTION_SHA> # v3
         with:
-          fetch-depth: 0
+          languages: python, actions
 
       - name: Install poetry
         uses: abatilo/actions-poetry@3765cf608f2d4a72178a9fc5b918668e542b89b1 # v4.0.0
@@ -37,9 +52,7 @@ jobs:
           poetry run coverage run -m unittest discover -s tests
           poetry run coverage xml
 
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # 8.5.1
-        continue-on-error: true # added since if it's a PR from a different user account, the credentials won't pass over
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@38112626f97ac1fd7acf3df7ebca51f4677c1b38 # codeql-bundle-v2.27.6
+        with:
+          category: "/language:python"
