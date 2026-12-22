@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@38112626f97ac1fd7acf3df7ebca51f4677c1b38 # codeql-bundle-v2.27.6
+        uses: github/codeql-action/init@ae92842b0e1a71cb1096410484456aebdbfe6541 # codeql-bundle-v2.27.6
         with:
           languages: python, actions
 
@@ -53,6 +53,6 @@ jobs:
           poetry run coverage xml
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@38112626f97ac1fd7acf3df7ebca51f4677c1b38 # codeql-bundle-v2.27.6
+        uses: github/codeql-action/analyze@ae92842b0e1a71cb1096410484456aebdbfe6541 # codeql-bundle-v2.27.6
         with:
           category: "/language:python"
